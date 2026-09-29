@@ -297,7 +297,8 @@ function rows(){ const out = [];
 function send(){
   if (!liked() && !confirm("You haven't tapped anyone's name yet. Submit anyway?")) return;
   const btn = $("#barBtn"); btn.disabled = true; $("#barMsg").textContent = "Sending…";
-  const payload = { token:(hh ? hh.token : TOKEN), submittedBy:state.submittedBy, test:TEST, rows:rows(), touched:Object.keys(state.touched) };
+  let session = ""; try { session = localStorage.getItem("japan2027session") || ""; if (!session) { session = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); localStorage.setItem("japan2027session", session); } } catch(e) {}
+  const payload = { token:(hh ? hh.token : TOKEN), submittedBy:state.submittedBy, test:TEST, rows:rows(), touched:Object.keys(state.touched), session, via:(BASE && BASE.shared ? "shared-link" : "household-link") };
   const ok = () => { btn.disabled=false; refreshBar(); $("#barMsg").textContent = "✅ Submitted. You can change things and submit again anytime."; done_(); };
   const fail = e => { btn.disabled=false; $("#barMsg").textContent = "Couldn't send (" + (e && e.message || e) + "). Your choices are saved on this device; try again."; };
   if (window.google && google.script && google.script.run) google.script.run.withSuccessHandler(ok).withFailureHandler(fail).submitResponse(payload);
