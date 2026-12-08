@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japan 2027 · Our plan (draft 2)</title>
+<style>
+:root{
+  --ink:#1d2530;--muted:#5d6673;--line:#e3e7eb;--paper:#f5f6f8;--card:#fff;
+  --hir:#1f6e75;--hir-soft:#e3f0f1;   /* Hiroshima: Seto Inland Sea teal */
+  --osa:#cf5f2c;--osa-soft:#fbece3;   /* Osaka: persimmon */
+  --trv:#6b7580;--trv-soft:#eef0f3;   /* travel: slate */
+  --yes:#2b7a52;--maybe:#b07d1f;--no:#6b7580;--cta:#1d2530
+}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit}
+.proto{background:var(--ink);color:#f3d27a;font-size:13px;text-align:center;padding:5px 10px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{padding-top:20px;padding-bottom:14px}
+header.top h1{margin:0;font-size:27px;letter-spacing:-.01em}
+header.top p{margin:2px 0 14px;color:var(--muted);font-size:16px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tabs{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.tabs button{font:600 17px/1 inherit;border:0;background:transparent;color:var(--muted);padding:12px 22px;border-radius:10px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(29,37,48,.15)}
+.tabs .count{display:inline-block;margin-left:8px;font-size:13px;background:var(--osa);color:#fff;border-radius:999px;padding:2px 8px}
+main.wrap{padding-top:22px;padding-bottom:76px}
+h2{font-size:21px;margin:4px 0 4px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 14px}
+/* timeline overview: one row per day, always in order */
+.tl{list-style:none;margin:0 0 30px;padding:10px 0;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.tl a{display:grid;grid-template-columns:70px 24px 1fr;align-items:center;column-gap:12px;padding:7px 18px;text-decoration:none;min-height:46px}
+.tl a:hover{background:var(--paper)}
+.tl .dt{font-weight:700;font-size:16px}
+.tl .rail{position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.tl .rail::before{content:"";position:absolute;left:50%;top:-8px;bottom:-8px;width:2px;margin-left:-1px;background:#cdd3da}
+.tl li:first-child .rail::before{top:50%}
+.tl li:last-child .rail::before{bottom:50%}
+.tl li:not(:last-child) .rail::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-5px;border:5px solid transparent;border-top:7px solid #9aa3ad;border-bottom:0}
+.tl .dot{position:relative;z-index:1;width:16px;height:16px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 3px var(--card)}
+.tl .txt{font-size:15px;color:var(--muted);line-height:1.35}
+.tl .txt b{color:var(--c1);font-weight:700}
+/* day cards: one per row */
+.day{background:var(--card);border-radius:18px;overflow:hidden;margin:0 0 20px;box-shadow:0 1px 2px rgba(29,37,48,.06),0 4px 16px rgba(29,37,48,.06);scroll-margin-top:14px}
+.band{background:var(--bandbg);color:#fff;padding:16px 20px 14px}
+.band .d{font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.band .w{font-size:17px;margin-top:3px;opacity:.95}
+.band .tag{display:inline-block;margin-left:10px;font-size:13px;font-weight:700;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 10px;vertical-align:2px}
+.rows{padding:4px 20px}
+.row{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .k{font-size:14px;font-weight:700;color:var(--muted);padding-top:2px}
+.row .t{font-size:18px}
+.row .t a{color:var(--c1);font-weight:600;text-underline-offset:3px;text-decoration-thickness:1px}
+.row .time{font-weight:700;margin-right:6px}
+.row .or{font-size:15px;color:var(--muted);margin-top:3px}
+.row .or a{color:var(--muted);font-weight:500}
+.row.tbd .t{color:var(--muted)}
+.pickone{font-weight:700}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px}
+.choice{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card)}
+.choice a{font-weight:700;color:var(--c1)}
+.choice .cdesc{font-size:13px;color:var(--muted);margin:3px 0 8px}
+.adminbar{background:#4b2a7b;color:#fff;font-size:14px;text-align:center;padding:7px 12px}
+.adm{margin-top:8px;padding:8px 10px;border-left:4px solid #6b3fb0;background:#f3eefb;border-radius:8px;font-size:14px;color:#2d2140}
+.adm b{color:#4b2a7b}
+.try .adm b{display:inline;font-size:14px;color:#4b2a7b;margin:0}
+.try{margin:6px 20px 14px;padding:12px 14px;background:var(--soft);border-radius:12px;font-size:15px}
+.try b{display:block;font-size:14px;color:var(--c1);margin-bottom:4px}
+.try a{margin-right:14px;display:inline-block}
+.say{padding:0 20px 18px}
+.say summary{cursor:pointer;color:var(--c1);font-size:15px;font-weight:600}
+textarea,select{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff}
+textarea{min-height:76px;margin-top:8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:6px}
+/* bottom call to action */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1f4e8c;color:#fff;border-top:1px solid #173d6e;box-shadow:0 -4px 16px rgba(29,37,48,.08);padding:6px 14px calc(6px + env(safe-area-inset-bottom))}
+.bar .in{max-width:860px;margin:0 auto;display:flex;gap:14px;align-items:center}
+.bar .msg{flex:1;font-size:14px;font-weight:600;line-height:1.3}
+.bar .btn{padding:9px 20px;font-size:15px;font-weight:700;border-radius:12px;background:#fff;color:#1f4e8c}
+.bar .msg small{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+.btn{background:var(--cta);color:#fff;border:0;border-radius:14px;padding:15px 24px;font:700 17px/1 inherit;cursor:pointer;white-space:nowrap}
+.btn:disabled{opacity:.6}
+.done{background:#e7f3ec;border:1px solid #c3e2cf;border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.nolink{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:18px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);text-align:center;margin-top:30px}
+@media (max-width:560px){.tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.tabs button{padding:10px 4px;font-size:14px;line-height:1.2}.tabs .count{margin-left:4px;padding:1px 6px;font-size:11px}.modal{align-items:flex-end;padding:0}.sheet{border-radius:22px 22px 0 0;max-height:92vh}.row{grid-template-columns:1fr;gap:2px}.band .d{font-size:23px}.tl a{grid-template-columns:58px 22px 1fr;padding:7px 12px}.person{flex-wrap:wrap}}
+.mb{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:var(--maybe);border:1.5px solid var(--maybe);border-radius:999px;padding:1px 8px;vertical-align:2px}
+/* choose your adventure ideas */
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column}
+.opt .em{font-size:28px;line-height:1}
+.opt .lb{font-weight:800;font-size:18px;margin-top:6px}
+.opt .lb a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
+.opt .ds{font-size:15px;color:#39424e;margin:4px 0 6px;flex:1}
+.opt .nt{font-size:13px;color:var(--muted)}
+.frow{margin-top:8px}
+.row .k small{display:block;font-weight:500;font-size:12px;margin-top:2px}
+.pl + .pl{margin-top:10px}
+.it{font-size:18px}
+.it a{color:var(--c1);font-weight:600;text-underline-offset:3px;text-decoration-thickness:1px}
+.oplab{font-size:14px;font-weight:700;color:var(--muted);margin:10px 0 0}
+.choice .it{font-size:16px}
+.who{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.who .wl{font-size:15px;margin-right:2px}
+.who .nm{font:600 14px/1 inherit;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 12px;cursor:pointer}
+.who .nm[aria-pressed=true]{background:var(--yes);border-color:var(--yes);color:#fff}
+.who .nm-na{font-size:13px;color:var(--muted)}
+.chooser{position:fixed;inset:0;z-index:60;background:rgba(29,37,48,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.ccard{background:var(--card);border-radius:22px;padding:24px 22px;width:100%;max-width:460px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.ccard .ctop{font-size:14px;color:var(--muted);font-weight:600}
+.ccard h2{font-size:26px;margin:4px 0 2px}
+.btn.fam{display:block;width:100%;margin-top:10px;padding:16px;font-size:18px;text-align:left}
+.forfam{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 14px;padding:10px 14px;background:#fff7e0;border:1.5px solid #f0d58c;border-radius:14px;font-size:16px}
+.switchbtn{font:700 15px/1 inherit;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:9px 14px;text-decoration:none;white-space:nowrap}
+.who.shared{gap:6px 10px}
+.who .grp{display:inline-flex;flex-wrap:wrap;gap:5px;padding:3px;border-radius:999px;background:var(--paper)}
+.who.shared .nm{padding:7px 10px;font-size:13px}
+.news{margin:14px 20px 6px;padding:12px 14px;background:var(--soft);border-radius:12px;font-size:15px}
+.news h3{margin:0 0 4px;font-size:14px;color:var(--c1);text-transform:uppercase;letter-spacing:.04em}
+.news h3 + ul{margin-top:0}
+.news ul{margin:0 0 10px;padding-left:20px}
+.news ul:last-child{margin-bottom:0}
+.news li{margin:3px 0}
+.news .ask{font-weight:600}
+.news .ask b{color:var(--c1)}
+.notice{margin:14px 20px 0;padding:10px 14px;border:1.5px solid #f0d58c;background:#fff7e0;border-radius:12px;font-size:15px;font-weight:600}
+.sofar{font-size:14px;color:var(--muted);margin-top:6px}
+.sofar b{color:var(--ink);font-weight:600}
+.intro2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 20px;font-size:16px}
+.intro2 b{display:block;font-size:18px;margin-bottom:4px}
+.intro2 ul{margin:6px 0 0;padding-left:20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Japan 2027</h1>
+  <p id="hello">Hiroshima + Osaka · March 10–21</p>
+  <div class="legend"><span><i style="background:var(--hir)"></i>Hiroshima</span><span><i style="background:var(--osa)"></i>Osaka</span><span><i style="background:var(--trv)"></i>Travel</span></div>
+  <div class="tabs" role="tablist"><button role="tab" id="tab-plan" aria-selected="true">Itinerary</button><button role="tab" id="tab-glance" aria-selected="false">At a glance</button><button role="tab" id="tab-ideas" aria-selected="false">Choose your adventure ideas</button></div>
+</div></header>
+<main class="wrap">
+  <section id="plan"></section>
+  <section id="glance" hidden></section>
+  <section id="ideas" hidden></section>
+  <footer id="foot"></footer>
+</main>
+<div class="bar" id="bar" hidden><div class="in"><div class="msg" id="barMsg"></div><button class="btn" id="barBtn"></button></div></div>
+<script>
+window.TRIP_DATA={"version": "v2", "people": {"chaning": {"name": "Chaning", "adult": true}, "traci": {"name": "Traci", "adult": true}, "liane": {"name": "Liane", "adult": true}, "mark": {"name": "Mark", "adult": true}, "logan": {"name": "Logan", "adult": false, "age": 9}, "evan": {"name": "Evan", "adult": false, "age": 6}, "gary": {"name": "Gary", "adult": true}, "jan": {"name": "Jan", "adult": true}, "steven": {"name": "Steve", "adult": true}, "gail": {"name": "Gail", "adult": true}, "aaron": {"name": "Aaron", "adult": true}, "jill": {"name": "Jill", "adult": true}, "milo": {"name": "Milo", "adult": false, "age": 3}}, "households": [{"id": "chaning-traci", "token": "ct-7qk2m9", "name": "Chaning & Traci", "members": ["chaning", "traci"]}, {"id": "liane-mark", "token": "lm-4xv8p3", "name": "Liane, Mark, Logan & Evan", "members": ["liane", "mark", "logan", "evan"]}, {"id": "gary-jan", "token": "gj-9rt5w2", "name": "Gary & Jan", "members": ["gary", "jan"]}, {"id": "steve-gail", "token": "sg-3hn7c6", "name": "Steve & Gail", "members": ["steven", "gail"]}, {"id": "aaron-jill", "token": "aj-6bz4y8", "name": "Aaron, Jill & Milo", "members": ["aaron", "jill", "milo"]}, {"id": "everyone", "token": "ev-g6cu3v", "name": "Everyone", "members": ["liane", "mark", "logan", "evan", "gary", "jan", "steven", "gail", "aaron", "jill", "milo"], "shared": true}], "bookables": {"peace-museum": {"desc": "Hiroshima's museum about the 1945 atomic bombing and the city's message of peace, right next to the Peace Park.", "link": "https://hpmmuseum.jp/?lang=eng", "city": "hiroshima", "label": "Peace Memorial Museum", "day": "fri12", "when": "Fri, Mar 12 · afternoon", "default": "in", "note": "About 1–1.5 hours · heavy for young kids · free for kids"}, "yamadaya": {"desc": "Bake your own maple-leaf cakes (Miyajima's famous sweet) with a local confectioner.", "link": "https://dive-hiroshima.com/en/explore/4067/", "city": "hiroshima", "label": "Momiji-manju baking class", "day": "sat13", "when": "Sat, Mar 13 · Miyajima", "default": "in", "minAge": 5, "note": "Ages 5+ · about 30 min · kid-friendly"}, "carp": {"desc": "A pro baseball game: the Orix Buffaloes at Kyocera Dome Osaka.", "link": "https://www.buffaloes.co.jp/ticket/", "city": "osaka", "label": "Baseball game in Osaka", "day": "mon15", "when": "One day in Osaka · TBD", "default": "in", "note": "Tap if you'd like to go. We'll pick the day once the schedule is out (around Dec 19)."}, "family-dinner": {"desc": "A private-room dinner with our Hiroshima relatives, arranged with Sachiko.", "link": null, "city": "hiroshima", "label": "Dinner with the Hiroshima family", "day": "sat13", "when": "Sat, Mar 13 · time TBD", "default": "in", "note": "Near Hiroshima Station · moved from Sunday"}, "saijo": {"desc": "A guided English walk through Saijo's sake-brewery street (3 breweries, with tastings), 37 minutes by train from Hiroshima.", "link": "https://en.higashihiroshima-kanko.jp/experiences-tours/saijo-sake-tasting-tour/", "city": "hiroshima", "label": "Saijo sake-brewery tour (grown-ups)", "day": "mon15", "when": "Mon, Mar 15 · 10:30–11:50", "default": "maybe", "minAge": 20, "note": "Ages 20+ · ¥5,500 · then a 2:14 PM train to Osaka"}, "design-pocket": {"desc": "Make your own realistic plastic food sample, like the ones in restaurant windows, to take home.", "link": "https://osaka-info.jp/en/spot/design-pocket-plastic-food/", "city": "osaka", "label": "Fake-food workshop", "day": "wed17", "when": "Wed, Mar 17 · morning", "default": "in", "note": "All ages · about 1 hour · seated"}, "kintsugi": {"desc": "Repair a real bowl with lacquer and 23K gold, the traditional kintsugi way, with a professional artisan.", "link": "https://zen-kei.com/kintsugi-2hour-experience-work-shop/", "city": "osaka", "label": "Kintsugi (gold repair) workshop", "day": "wed17", "when": "Wed, Mar 17 · morning", "default": "in", "note": "Max 5 people · about 2 hours · seated · bowl shipped after curing"}, "utage": {"desc": "UTAGE, a modern Japanese taiko drumming show, at the harbor by the aquarium.", "link": "https://www.tripadvisor.com/AttractionProductReview-g298566-d27968228-Osaka_UTAGE_Modern_Japanese_Taiko_Live_Show-Osaka_Osaka_Prefecture_Kinki.html", "city": "osaka", "label": "UTAGE taiko show", "day": "wed17", "when": "Wed, Mar 17 · 5 PM", "default": "in", "note": "At Tempozan, by the aquarium · about 25 min from Namba"}, "chicken-ramen": {"desc": "Knead, stretch and flavor your own instant ramen from scratch at the Cup Noodles Museum.", "link": "https://www.cupnoodles-museum.jp/en/osaka_ikeda/attractions/cr-factory/", "city": "osaka", "label": "Make-your-own Chicken Ramen class", "day": "thu18", "when": "Thu, Mar 18 · morning", "default": "maybe", "minAge": 6, "note": "Optional extra · ages 6+ · 70 min · needs a reservation"}}, "free": {"days": ["tue16"], "options": [{"id": "housing", "emoji": "🏮", "label": "Osaka Museum of Housing and Living", "desc": "Walk through a life-size Osaka street from the 1800s, then out onto Tenjinbashisuji, Japan's longest shopping street.", "link": "https://www.google.com/maps/search/?api=1&query=Osaka+Museum+of+Housing+and+Living", "note": "Near the hotel · Gary's idea"}, {"id": "markets", "emoji": "🐟", "label": "Kuromon and Kizu markets", "desc": "Food markets: street snacks, fresh seafood, little stalls.", "link": "https://www.google.com/maps/search/?api=1&query=Kuromon+Market+Osaka", "note": "Mornings are best · Gary's idea"}, {"id": "abeno", "emoji": "🌆", "label": "Tennoji and Abeno", "desc": "Shitennoji Temple, Tennoji Zoo and the Abeno Harukas tower, next to Shinsekai.", "link": "https://www.google.com/maps/search/?api=1&query=Abeno+Harukas", "note": "Gary's idea"}, {"id": "railway", "emoji": "🚂", "label": "Kyoto Railway Museum", "desc": "Huge train museum with real steam engines and a ride.", "link": "https://www.kyotorailwaymuseum.jp/en/", "note": "Great for kids · Liane's idea"}, {"id": "kaiyukan", "emoji": "🐋", "label": "Kaiyukan Aquarium", "desc": "One of the world's biggest aquariums, with whale sharks. By the bay.", "link": "https://www.kaiyukan.com/language/eng/", "note": "Open both days"}, {"id": "legoland", "emoji": "🧱", "label": "LEGOLAND Discovery Center", "desc": "Indoor LEGO building zones and rides, next door to the aquarium.", "link": "https://www.legolanddiscoverycenter.com/osaka/en/tickets-passes/", "note": "Best for kids ~3–10 · open both days"}, {"id": "castle", "emoji": "🏯", "label": "Osaka Castle + river cruise", "desc": "The castle grounds, then a boat along the river.", "link": "https://en.suijo-bus.osaka/cruiselist/aqualiner/", "note": "Open both days"}, {"id": "zoo", "emoji": "🦒", "label": "Tennoji Zoo", "desc": "A big city zoo in Tennoji Park, near Shinsekai.", "link": "https://osaka-info.jp/en/spot/osaka-tennoji-zoo/", "note": "Open both days"}, {"id": "shitennoji", "emoji": "⛩️", "label": "Shitennoji Temple", "desc": "Japan's oldest official temple (593 AD), with a five-story pagoda.", "link": "https://www.google.com/maps/search/?api=1&query=Shitennoji+Temple+Osaka", "note": "Open both days"}, {"id": "spa", "emoji": "♨️", "label": "Spa World (onsen)", "desc": "A giant themed bathhouse with a water-slide pool.", "link": "https://www.spaworld.co.jp/english/", "note": "Check tattoo rules · open both days"}, {"id": "sumo", "emoji": "🤼", "label": "Sumo tournament", "desc": "Japan's top wrestlers at the March Grand Tournament in Namba.", "link": "https://www.sumo.or.jp/EnTicket/", "note": "Tickets go on sale in early Feb and sell out"}, {"id": "food", "emoji": "🍢", "label": "Food tour or shopping", "desc": "A guided street-food tour, or an afternoon of shopping.", "link": "https://osaka-info.jp/en/", "note": "Open both days"}, {"id": "umeda", "emoji": "🛍️", "label": "Umeda shopping", "desc": "Department-store food halls, toys and Pokémon, right next to our Osaka hotel.", "link": "https://osaka-info.jp/en/spot/hankyu-umeda-main-store/", "note": "Next to the hotel · easy for everyone"}, {"id": "pinball", "emoji": "🕹️", "label": "Silver Ball Planet (pinball arcade)", "desc": "A whole arcade of pinball machines, old and new, in the BIGSTEP building by Shinsaibashi.", "link": "https://www.google.com/maps/search/?api=1&query=The+Silver+Ball+Planet+BIGSTEP+Osaka", "note": "Usually 11 AM–8 PM · all ages"}, {"id": "nakazaki", "emoji": "☕", "label": "Nakazakicho", "desc": "Old lanes of tiny cafés and vintage shops, a short walk from the hotel.", "link": "https://www.google.com/maps/search/?api=1&query=Nakazakicho+Osaka", "note": "Neighborhood"}, {"id": "hondori", "emoji": "🏮", "label": "Hondori shopping street (Hiroshima)", "desc": "Hiroshima's main covered shopping street, right by Peace Park.", "link": "https://www.google.com/maps/search/?api=1&query=Hondori+Shopping+Street+Hiroshima", "note": "In Hiroshima: good for Sunday morning, March 14"}, {"id": "distillery", "emoji": "🥃", "label": "Osaka distillery afternoon", "desc": "The Yamazaki whisky experience next to the hotel (runs daily). Suntory's ROKU gin tour runs Thu–Sun, so not on Tuesday.", "link": "https://www.suntory.co.jp/whisky/whiskyhouse/experience/", "note": "Ages 20+", "minAge": 20}, {"id": "daytrip", "emoji": "🦌", "label": "Day trip: Nara, Kyoto or Kobe", "desc": "Deer and giant Buddha in Nara, temples in Kyoto, or the Kobe waterfront. About 45–60 min by train.", "link": "https://www.japan-guide.com/e/e4100.html", "note": "Say which one in the comments"}]}, "days": [{"id": "wed10", "sum": "Fly to Osaka", "glance": "Honolulu → Osaka", "date": "Wednesday, March 10", "short": "Wed 10", "where": "Honolulu → Osaka", "city": "travel", "travel": true, "blocks": [{"k": "morning", "id": null, "plan": [{"id": "wed10-fl1", "text": "Gary & Jan: Hilo → Honolulu", "time": "7:35 AM", "noVote": true}, {"id": "wed10-fl2", "text": "Everyone: JAL flight to Osaka (arrives Thursday)", "time": "11:25 AM", "noVote": true}], "options": []}], "try": [], "changes": []}, {"id": "thu11", "sum": "Land · airport hotel", "glance": "Kansai Airport", "date": "Thursday, March 11", "short": "Thu 11", "where": "Kansai Airport", "city": "travel", "travel": true, "blocks": [{"k": "afternoon", "id": null, "plan": [{"id": "thu11-land", "text": "Land at Kansai Airport", "time": "3:55 PM", "noVote": true}, {"id": "thu11-hotel", "text": "Check in at [Hotel Nikko Kansai Airport](https://www.nikkokix.com/en/) (next to the terminal)", "noVote": true}, {"id": "thu11-takkyubin", "text": "Optional: send big bags by Ta-Q-Bin (luggage delivery, counter in the arrivals hall) straight to the Hiroshima hotel. Carry 2 nights of clothes in a smaller bag.", "noVote": true}], "options": []}, {"k": "dinner", "id": null, "plan": [{"id": "thu11-din", "text": "At the hotel or the airport. Or: [Rinku Town](https://www.google.com/maps/search/?api=1&query=Rinku+Town+Izumisano) (outlet mall, food), a few minutes away by train."}], "options": []}], "try": [], "changes": ["Added an optional way to send big bags ahead to Hiroshima.", "Dinner filled in: hotel, airport or Rinku Town."], "thanks": [["gary", "Ta-Q-Bin and Rinku Town were Gary's ideas."]], "asks": [["Everyone", "Want to send bags ahead to Hiroshima by Ta-Q-Bin? It's optional. We're checking that bags sent Thursday afternoon arrive by Friday evening."]]}, {"id": "fri12", "from": "travel", "to": "hiroshima", "sum": "Train to Hiroshima · Peace Park, museum & crane drop", "glance": "Osaka → Hiroshima", "date": "Friday, March 12", "short": "Fri 12", "where": "Hiroshima", "city": "hiroshima", "travel": true, "blocks": [{"k": "coffee", "id": null, "plan": [{"id": "fri12-cof", "text": "TBD (for coffee enthusiasts)"}], "options": []}, {"k": "breakfast", "id": null, "plan": [{"id": "fri12-bf", "text": "Hotel buffet (may need to buy it at check-in), or find a breakfast spot in the airport terminal"}], "options": []}, {"k": "morning", "id": null, "plan": [{"id": "fri12-train", "text": "Train to Hiroshima: the Haruka express from Kansai Airport at 10:16 or 10:44 AM to Shin-Osaka (about 50 min), then the Shinkansen to Hiroshima (about 1 hr 20 min). Arrive about 1–1:30 PM.", "noVote": true}], "options": []}, {"k": "lunch", "id": null, "plan": [{"id": "fri12-lunch", "text": "In Hiroshima, after dropping bags at the hotel"}], "options": []}, {"k": "afternoon", "id": null, "plan": [{"id": "fri12-checkin", "text": "Drop bags at [Hotel Granvia Hiroshima South Gate](https://jrwest-hotels.jp/granvia-hiroshima-southgate/en/) (check-in from 3 PM)", "noVote": true}, {"id": "fri12-crane", "text": "Orizuru Tower + the paper-crane drop, next to the Atomic Bomb Dome (last entry 5:30)", "link": "https://www.orizurutower.jp/en/"}, {"id": "fri12-pm", "text": "Peace Memorial Park", "link": "https://www.google.com/maps/search/?api=1&query=Hiroshima+Peace+Memorial+Park"}, {"id": "fri12-mus", "text": "Peace Memorial Museum, at the south end of the park (open until about 7 PM)", "link": "https://hpmmuseum.jp/?lang=eng", "ticket": "peace-museum"}], "options": [{"id": "fri12-free", "text": "Choose your adventure, or rest", "rest": true}]}, {"k": "dinner", "id": null, "plan": [{"id": "fri12-din", "text": "At [Okonomimura](https://joyinhiroshima.com/todo/eat/okonomi-village/): three floors of little okonomiyaki counters, a short walk from Peace Park"}], "options": []}], "try": [], "changes": ["Train times added from Gary's plan.", "Breakfast: hotel buffet or a breakfast spot."], "thanks": [["gary", "Gary worked out the trains and is in charge of transportation."]], "asks": [["Everyone", "Gary suggests the 10:16 or 10:44 AM Haruka. Traveling with the group, or earlier or later? Either is fine. Just let Gary know your plan."], ["Chaning & Traci", "Team up with Liane to buy passes and reserve seats (online bookings take 6 people at a time). Gary & Jan are booking their own."]]}, {"id": "sat13", "sum": "Miyajima by sea · baking · ropeway", "glance": "Hiroshima", "date": "Saturday, March 13", "short": "Sat 13", "where": "Miyajima", "city": "hiroshima", "blocks": [{"k": "coffee", "id": null, "plan": [{"id": "sat13-cof", "text": "TBD (for coffee enthusiasts)"}], "options": []}, {"k": "breakfast", "id": null, "plan": [{"id": "sat13-bf", "text": "Hotel breakfast, or find a breakfast spot nearby"}], "options": []}, {"k": "morning", "id": null, "plan": [{"id": "sat13-ferry", "text": "Train + ferry to Miyajima: JR to Miyajimaguchi (about 30 min), then a 10-min ferry", "noVote": true}, {"id": "sat13-shrine", "text": "[Itsukushima Shrine & the Great Torii](https://www.itsukushimajinja.jp/en/)", "noVote": true}], "options": [{"id": "sat13-boat", "text": "Instead of the train + ferry: the [World Heritage Sea Route boat](https://www.aqua-net-h.co.jp/en/heritage/schedule.html) from Peace Park (45 min, the scenic way)"}]}, {"k": "lunch", "id": null, "plan": [{"id": "sat13-lunch", "text": "On Miyajima"}], "options": []}, {"k": "afternoon", "id": null, "plan": [], "options": [{"id": "sat13-ws", "text": "Momiji-manju baking class", "link": "https://dive-hiroshima.com/en/explore/4067/", "ticket": "yamadaya"}, {"id": "sat13-pm", "text": "Miyajima Ropeway up Mt. Misen (if running)", "link": "https://miyajima-ropeway.info/english/"}, {"id": "sat13-free", "text": "Choose your adventure, or rest", "rest": true}]}, {"k": "late", "id": null, "plan": [{"id": "sat13-omote", "text": "On the way back to the ferry: [Omotesando shopping street](https://www.google.com/maps/search/?api=1&query=Miyajima+Omotesando+Shopping+Street) for souvenirs and the deer", "noVote": true}, {"id": "sat13-back", "text": "Back to Hiroshima (we may take a different route back)", "noVote": true}], "options": []}, {"k": "dinner", "id": null, "plan": [{"id": "sat13-din", "text": "Dinner with the Hiroshima family, near Hiroshima Station", "time": "Time TBD", "ticket": "family-dinner", "desc": "With Sachiko, her son Susumu and her parents Yukimasa and Hiroko Nuibe (others may join). The Mizokawas will have their own dinner this night."}], "options": []}], "try": [], "changes": ["The Hiroshima family dinner moved here from Sunday (Sachiko's best night).", "Default is now the train + ferry. The Sea Route boat is an option.", "Omotesando moved to the end of the day, on the way back to the ferry."], "thanks": [["liane", "Liane suggested the train + ferry and Omotesando for souvenirs and the deer."], ["gary", "Gary set up the dinner with Sachiko and suggested a different route back."], ["aaron", "Aaron, we saw your question about ropeway waits with Milo. We're checking."]], "asks": [["Everyone", "Anyone want the Sea Route boat? If not, we'll all take the train + ferry."], ["Everyone", "We're checking that the baking class and the ropeway both fit in one afternoon, and still get us back for dinner."], ["Everyone", "Coming to the family dinner? Tap your name. We'll confirm the time."]]}, {"id": "sun14", "sum": "Shukkeien Garden · Hondori", "glance": "Hiroshima", "date": "Sunday, March 14", "short": "Sun 14", "where": "Hiroshima", "city": "hiroshima", "blocks": [{"k": "coffee", "id": null, "plan": [{"id": "sun14-cof", "text": "TBD (for coffee enthusiasts)"}], "options": []}, {"k": "breakfast", "id": null, "plan": [{"id": "sun14-bf", "text": "Hotel breakfast, or find a breakfast spot nearby"}], "options": []}, {"k": "morning", "id": null, "plan": [{"id": "sun14-garden", "text": "Shukkeien Garden", "link": "https://www.google.com/maps/search/?api=1&query=Shukkeien+Garden+Hiroshima"}], "options": [{"id": "sun14-am", "text": "Choose your adventure, or rest", "rest": true}]}, {"k": "lunch", "id": null, "plan": [{"id": "sun14-lunch", "text": "TBD, near Hondori"}], "options": []}, {"k": "afternoon", "id": null, "plan": [], "options": [{"id": "sun14-shop", "text": "Shopping on [Hondori](https://www.google.com/maps/search/?api=1&query=Hondori+Shopping+Street+Hiroshima), Hiroshima's covered shopping street, and around it"}, {"id": "sun14-loop", "text": "Ride the [sightseeing loop bus](https://www.google.com/maps/search/?api=1&query=Hiroshima+Sightseeing+Loop+Bus+meipuru-pu) around the city's main sights"}, {"id": "sun14-free", "text": "Choose your adventure, or rest", "rest": true}]}, {"k": "dinner", "id": null, "plan": [{"id": "sun14-din", "text": "Group dinner (place TBD)"}], "options": []}], "try": [], "changes": ["Baseball moved to Osaka (see Monday).", "The family dinner moved to Saturday. Sunday dinner is now a group dinner.", "Shukkeien Garden is now the morning plan, with shopping or the loop bus in the afternoon."], "thanks": [["liane", "Liane suggested the garden in the morning, shopping in the afternoon, and baseball in Osaka."], ["gary", "Gary suggested the loop bus."]], "asks": [["Everyone", "Sachiko offered to show people around Hiroshima. Interested? Tell us in the feedback box below."]]}, {"id": "mon15", "from": "hiroshima", "to": "osaka", "sum": "Slow morning or Saijo sake · train to Osaka · Dotonbori", "glance": "Hiroshima → Osaka", "date": "Monday, March 15", "short": "Mon 15", "where": "Hiroshima → Osaka", "city": "osaka", "travel": true, "blocks": [{"k": "coffee", "id": null, "plan": [{"id": "mon15-cof", "text": "TBD (for coffee enthusiasts)"}], "options": []}, {"k": "breakfast", "id": null, "plan": [{"id": "mon15-bf", "text": "Hotel breakfast, or find a breakfast spot nearby"}], "options": []}, {"k": "morning", "id": null, "plan": [], "options": [{"id": "mon15-am", "text": "Choose your adventure, or rest", "rest": true}, {"id": "mon15-saijo", "text": "Grown-ups: Saijo sake-brewery street", "link": "https://en.higashihiroshima-kanko.jp/special-saijo/", "ticket": "saijo", "desc": "37 min by train; back for a 2:14 PM train to Osaka"}]}, {"k": "lunch", "id": null, "plan": [{"id": "mon15-lunch", "text": "A station bento (ekiben) on the train"}], "options": []}, {"k": "afternoon", "id": null, "plan": [{"id": "mon15-train", "text": "Train to Osaka (about 1.5 hours)", "noVote": true}, {"id": "mon15-checkin", "text": "Check in at [Hotel Granvia Osaka](https://jrwest-hotels.jp/en/granvia-osaka/) or [Hotel Hankyu Respire Osaka](https://www.hankyu-hotel.com/en/hotel/respire/osaka)", "noVote": true}, {"id": "mon15-rest", "text": "Rest at the hotel", "noVote": true}], "options": []}, {"k": "dinner", "id": null, "plan": [{"id": "mon15-din", "text": "Near the hotel: [Grand Front Osaka](https://www.google.com/maps/search/?api=1&query=Grand+Front+Osaka), LINKS UMEDA or Grand Green Osaka. Or: [Dotonbori](https://www.google.com/maps/search/?api=1&query=Dotonbori+Osaka) for the lights."}], "options": []}, {"k": "baseball", "id": null, "plan": [{"id": "osaka-baseball", "text": "Baseball in Osaka: the Orix Buffaloes at Kyocera Dome. Day TBD.", "link": "https://www.buffaloes.co.jp/ticket/", "ticket": "carp", "desc": "The 2027 spring schedule comes out around Dec 19. Tickets usually go on sale in February."}], "options": []}], "try": [], "notice": "⚾ Any of our Osaka days (Mon 15 – Sun 21) may shift once the baseball schedule comes out, around Dec 19.", "changes": ["Baseball is now in Osaka, on a day to be picked once the schedule is out.", "Dinner: near the hotel, or Dotonbori."], "thanks": [["liane", "Liane suggested eating near the hotel (Grand Front, LINKS UMEDA, Grand Green)."]], "asks": [["Everyone", "Is the Orix Buffaloes the team you want to see? Tap your name on Baseball if you'd like to go."]]}, {"id": "tue16", "sum": "Choose your adventure · dinner in Shinsekai", "glance": "Osaka", "date": "Tuesday, March 16", "short": "Tue 16", "where": "Osaka", "city": "osaka", "free": true, "blocks": [{"k": "coffee", "id": null, "plan": [{"id": "tue16-cof", "text": "TBD (for coffee enthusiasts)"}], "options": []}, {"k": "breakfast", "id": null, "plan": [{"id": "tue16-bf", "text": "Hotel breakfast, or find a breakfast spot nearby"}], "options": []}, {"k": "morning", "id": null, "plan": [{"id": "tue16-free", "noVote": true, "text": "Choose your adventure day. This is the day for things that are a bit out of the way, or not for every age, but worth doing: the aquarium, an onsen, the Museum of Housing and Living, LEGOLAND, the sumo tournament, a day trip to another town, and more. Go on your own or in small groups. See the Choose your adventure ideas tab at the top."}], "options": []}, {"k": "lunch", "id": null, "plan": [{"id": "tue16-lunch", "text": "TBD"}], "options": []}, {"k": "afternoon", "id": null, "plan": [{"id": "tue16-pm", "text": "Your adventure, continued (or rest)", "noVote": true}], "options": []}, {"k": "dinner", "id": null, "plan": [{"id": "tue16-din", "text": "Meet up for an early dinner together in [Shinsekai](https://www.google.com/maps/search/?api=1&query=Tsutenkaku)."}], "options": []}], "try": [], "changes": ["Now framed as the day for things that are out of the way or not for every age."], "thanks": [["gary", "Gary's Osaka list (Museum of Housing and Living, Kuromon and Kizu markets, an onsen, Tennoji and Abeno) is now on the Choose your adventure ideas tab."], ["aaron", "Aaron, the aquarium fits well on this day."]], "asks": [["Everyone", "What are you thinking of doing? Tell us in the feedback box so others can join you."]]}, {"id": "wed17", "sum": "Namba workshops · Kuromon · UTAGE taiko", "glance": "Osaka", "date": "Wednesday, March 17", "short": "Wed 17", "where": "Namba, Osaka", "city": "osaka", "blocks": [{"k": "coffee", "id": null, "plan": [{"id": "wed17-cof", "text": "TBD (for coffee enthusiasts)"}], "options": []}, {"k": "breakfast", "id": null, "plan": [{"id": "wed17-bf", "text": "Hotel breakfast, or find a breakfast spot nearby"}], "options": []}, {"k": "morning", "id": "wed17-ws", "plan": [], "options": [{"id": "wed17-ws-food", "text": "Fake-food making workshop", "link": "https://osaka-info.jp/en/spot/design-pocket-plastic-food/", "ticket": "design-pocket"}, {"id": "wed17-ws-kin", "text": "Kintsugi gold-repair workshop", "link": "https://zen-kei.com/kintsugi-2hour-experience-work-shop/", "ticket": "kintsugi"}]}, {"k": "lunch", "id": null, "plan": [{"id": "wed17-lunch", "text": "At [Kuromon Market](https://www.google.com/maps/search/?api=1&query=Kuromon+Market+Osaka)"}], "options": []}, {"k": "afternoon", "id": null, "plan": [], "options": [{"id": "wed17-pm", "text": "Namba Parks shopping + rooftop garden", "link": "https://osaka-info.jp/en/spot/namba-parks/"}, {"id": "wed17-shrine", "text": "Namba Yasaka Shrine (the giant lion head)", "link": "https://osaka-info.jp/en/spot/nanbayasakajinja/"}, {"id": "wed17-free", "text": "Choose your adventure, or rest", "rest": true}]}, {"k": "dinner", "id": null, "plan": [{"id": "wed17-show", "text": "UTAGE taiko show", "time": "5 PM", "link": "https://www.tripadvisor.com/AttractionProductReview-g298566-d27968228-Osaka_UTAGE_Modern_Japanese_Taiko_Live_Show-Osaka_Osaka_Prefecture_Kinki.html", "ticket": "utage"}, {"id": "wed17-din", "text": "Dinner TBD, after the show"}], "options": []}], "try": [], "changes": [], "thanks": [["liane", "Liane, the kitchen street (Doguyasuji) is on Friday morning."]], "asks": [["Everyone", "Fake-food and kintsugi overlap. We're checking whether people can do both (kintsugi is about 2 hours and takes 5 people max)."], ["Everyone", "The UTAGE taiko show: Jan, Chaning and Traci are in so far. It's a good one for the kids. Want to come?"]]}, {"id": "thu18", "sum": "Cup Noodles Museum · Minoo Park", "glance": "Osaka", "date": "Thursday, March 18", "short": "Thu 18", "where": "North Osaka", "city": "osaka", "blocks": [{"k": "coffee", "id": null, "plan": [{"id": "thu18-cof", "text": "TBD (for coffee enthusiasts)"}], "options": []}, {"k": "breakfast", "id": null, "plan": [{"id": "thu18-bf", "text": "Hotel breakfast, or find a breakfast spot nearby"}], "options": []}, {"k": "morning", "id": null, "plan": [{"id": "thu18-am", "text": "Cup Noodles Museum, Ikeda: design your own cup noodle", "link": "https://www.cupnoodles-museum.jp/en/osaka_ikeda/"}, {"id": "thu18-ramen", "text": "Optional, while we're there: make-your-own Chicken Ramen class", "link": "https://www.cupnoodles-museum.jp/en/osaka_ikeda/attractions/cr-factory/", "ticket": "chicken-ramen", "desc": "It's at the same museum. 70 min, ages 6+, needs a reservation."}], "options": []}, {"k": "lunch", "id": null, "plan": [{"id": "thu18-lunch", "text": "In Ikeda"}], "options": []}, {"k": "afternoon", "id": null, "plan": [{"id": "thu18-pm", "text": "Minoo Park: walk the riverside path up to Ryuanji Temple (about 25 min from the station)", "link": "https://www.japan-guide.com/e/e4019.html"}, {"id": "thu18-alt", "noVote": true, "text": "Not doing Minoo Park, or skipping the falls? A second group will head back toward the hotel from Ikeda (about 20 min by train) for choose your own adventure. We'll make sure nobody is on their own."}], "options": [{"id": "thu18-insects", "text": "Insect Museum (on the way up; closes 5 PM)", "link": "https://osaka-info.jp/en/spot/mino-park-museum-insects/"}, {"id": "thu18-falls", "text": "Keep going to Minoo Falls (another 20–30 min uphill; 2–2.5 hours round trip)", "link": "https://www.google.com/maps/search/?api=1&query=Minoo+Falls"}, {"id": "thu18-free", "text": "Choose your adventure, or rest", "rest": true}]}, {"k": "dinner", "id": null, "plan": [{"id": "thu18-din", "text": "TBD"}], "options": []}, {"k": "evening", "id": null, "plan": [], "options": [{"id": "thu18-yodobashi", "text": "After dinner: [Yodobashi Camera Umeda](https://www.google.com/maps/search/?api=1&query=Yodobashi+Camera+Umeda), electronics and toys, by the hotel"}]}], "try": [], "changes": ["Added an after-dinner trip to Yodobashi Camera.", "Added a second group for anyone not doing Minoo Park."], "thanks": [["liane", "Liane suggested Yodobashi Camera after dinner."], ["jan", "Jan, we saw you'd rather skip the falls. You'll have company."]], "asks": [["Everyone", "Doing Minoo Park, or joining the second group? Tap your name on the walk, or tell us below."]]}, {"id": "fri19", "sum": "Shopping day", "glance": "Osaka", "date": "Friday, March 19", "short": "Fri 19", "where": "Osaka", "city": "osaka", "blocks": [{"k": "coffee", "id": null, "plan": [{"id": "fri19-cof", "text": "TBD (for coffee enthusiasts)"}], "options": []}, {"k": "breakfast", "id": null, "plan": [{"id": "fri19-bf", "text": "Hotel breakfast, or find a breakfast spot nearby"}], "options": []}, {"k": "morning", "id": null, "plan": [{"id": "fri19-intro", "text": "Shopping day! Pick the areas you'd like to explore. The first four are all walkable from each other in Namba.", "noVote": true, "lead": true}], "options": [{"id": "fri19-dotonbori", "text": "Back to Dotonbori & the Shinsaibashi shopping arcade", "link": "https://www.google.com/maps/search/?api=1&query=Shinsaibashisuji+Shopping+Street"}, {"id": "fri19-vintage", "text": "Vintage shops near Dotonbori", "link": "https://www.google.com/maps/search/?api=1&query=Amerikamura+Osaka"}, {"id": "fri19-cookware", "text": "Kitchen & cookware street (Doguyasuji): chef knives, pots, even plastic food samples", "link": "https://www.google.com/maps/search/?api=1&query=Sennichimae+Doguyasuji+Shopping+Street"}, {"id": "fri19-denden", "text": "Den Den Town: anime, figures and retro video games", "link": "https://www.google.com/maps/search/?api=1&query=Den+Den+Town+Osaka"}, {"id": "fri19-tenjin", "text": "Tenjinbashisuji: Japan's longest covered shopping street, near the hotel", "link": "https://www.google.com/maps/search/?api=1&query=Tenjinbashisuji+Shopping+Street+Osaka"}]}, {"k": "lunch", "id": null, "plan": [{"id": "fri19-lunch", "text": "TBD"}], "options": []}, {"k": "afternoon", "id": null, "plan": [], "options": [{"id": "fri19-hanshin", "text": "Umeda: [Hanshin Umeda Department Store](https://www.google.com/maps/search/?api=1&query=Hanshin+Umeda+Main+Store) (Umeda Loft, the Hanshin Tigers shop) and Mizuno"}, {"id": "fri19-pm", "text": "Keep shopping, or choose your adventure, or rest", "rest": true}]}, {"k": "dinner", "id": null, "plan": [{"id": "fri19-din", "text": "TBD"}], "options": []}], "try": [], "changes": ["Added an Umeda shopping afternoon (Hanshin department store, Loft, Mizuno)."], "thanks": [["liane", "Liane suggested Hanshin Umeda, Loft and Mizuno."]], "asks": [["Gaga & Papa", "Aaron asks: “Gaga/Papa, can you watch Milo for an hour while Jill/Aaron shop kitchen cookware?”"]]}, {"id": "sat20", "sum": "Day trip to Uji", "glance": "Osaka (day trip to Uji)", "date": "Saturday, March 20", "short": "Sat 20", "where": "Uji (near Kyoto)", "city": "osaka", "blocks": [{"k": "coffee", "id": null, "plan": [{"id": "sat20-cof", "text": "TBD (for coffee enthusiasts)"}], "options": []}, {"k": "breakfast", "id": null, "plan": [{"id": "sat20-bf", "text": "Hotel breakfast, or find a breakfast spot nearby"}], "options": []}, {"k": "morning", "id": null, "plan": [{"id": "sat20-am", "text": "Day trip: train to [Uji](https://en.wikipedia.org/wiki/Uji,_Kyoto) (about 1 hour)"}], "options": [{"id": "sat20-other", "text": "Instead of Uji: a free day, or a different day trip (Nara, Kyoto or Kobe)"}]}, {"k": "lunch", "id": null, "plan": [{"id": "sat20-lunch", "text": "In Uji"}], "options": []}, {"k": "afternoon", "id": null, "plan": [], "options": [{"id": "sat20-rail", "text": "[Kyoto Railway Museum](https://www.kyotorailwaymuseum.jp/en/), good for the kids (Uji is on the way to Kyoto Station)"}, {"id": "sat20-aq", "text": "Back to Osaka for the [Kaiyukan Aquarium](https://www.kaiyukan.com/language/eng/), if not done yet"}, {"id": "sat20-free", "text": "Choose your adventure, or rest", "rest": true}]}, {"k": "dinner", "id": null, "plan": [{"id": "sat20-din", "text": "Dinner together (place TBD)"}], "options": []}], "try": [], "changes": ["Added afternoon options: the Kyoto Railway Museum or the aquarium.", "Added an option to skip Uji for a free day or another day trip."], "thanks": [["liane", "Liane suggested the Kyoto Railway Museum for the kids."], ["aaron", "Aaron mentioned the aquarium for this day."], ["gary", "Gary asked about day trips to Nara, Kyoto or Kobe."]], "asks": [["Everyone", "Uji, or something else? Tap your name on whichever you'd like."]]}, {"id": "sun21", "from": "osaka", "to": "travel", "sum": "Last shopping · outlets · fly home", "glance": "Osaka → Honolulu", "date": "Sunday, March 21", "short": "Sun 21", "where": "Osaka → Honolulu", "city": "travel", "travel": true, "blocks": [{"k": "coffee", "id": null, "plan": [{"id": "sun21-cof", "text": "TBD (for coffee enthusiasts)"}], "options": []}, {"k": "breakfast", "id": null, "plan": [{"id": "sun21-bf", "text": "Hotel breakfast, or find a breakfast spot nearby"}], "options": []}, {"k": "morning", "id": null, "plan": [{"id": "sun21-free", "text": "Check out by noon · last Umeda shopping"}], "options": []}, {"k": "lunch", "id": null, "plan": [{"id": "sun21-lunch", "text": "TBD"}], "options": []}, {"k": "afternoon", "id": null, "plan": [], "options": [{"id": "sun21-outlets", "text": "[Rinku Premium Outlets](https://www.google.com/maps/search/?api=1&query=Rinku+Premium+Outlets), by the airport, on the way to the flight"}, {"id": "sun21-rest", "text": "Choose your adventure, or rest", "rest": true}]}, {"k": "dinner", "id": null, "plan": [{"id": "sun21-din", "text": "At the airport"}, {"id": "sun21-fly", "text": "JAL flight home (lands Honolulu 10:25 AM, same day)", "time": "10:10 PM"}], "options": []}], "try": [], "changes": ["Afternoon filled in: the Rinku outlets by the airport, or free time. If there's an early baseball game this day, we'll ask."], "thanks": [], "asks": []}], "signups": {"t:design-pocket": ["liane", "mark", "logan", "evan", "gary", "aaron", "milo"], "t:kintsugi": ["liane", "mark", "jan", "jill"], "fri12-crane": ["mark", "jan", "aaron", "jill", "milo"], "fri12-free": ["aaron", "jill", "milo"], "sat13-pm": ["liane", "mark", "logan", "evan", "jan", "aaron", "jill", "milo"], "sun14-free": ["aaron", "jill", "milo"], "mon15-am": ["liane", "mark", "logan", "evan", "jan", "aaron", "jill", "milo"], "wed17-pm": ["liane", "mark", "logan", "evan", "gary", "jan", "aaron", "jill", "milo"], "thu18-pm": ["liane", "mark", "logan", "evan", "jan", "aaron", "jill", "milo"], "thu18-insects": ["liane", "mark", "logan", "evan", "jan", "aaron", "jill", "milo"], "thu18-falls": ["liane", "mark", "logan", "evan", "aaron", "jill", "milo"], "fri19-cookware": ["liane", "gary", "aaron", "jill"], "sun21-free": ["liane", "mark", "logan", "evan", "jan", "aaron", "jill", "milo"], "t:peace-museum": ["liane"], "t:carp": ["liane", "mark", "logan", "evan", "jan"], "t:family-dinner": ["liane", "mark", "logan", "evan", "jan"], "fri12-pm": ["liane", "mark", "logan", "evan", "jan"], "sat13-free": ["liane", "logan", "evan"], "sun14-garden": ["liane", "logan", "evan", "jan"], "wed17-free": ["liane", "logan", "evan", "jan"], "thu18-am": ["liane", "mark", "logan", "evan", "gary", "jan"], "fri19-dotonbori": ["liane", "mark", "logan", "evan", "gary", "jan"], "sat20-am": ["liane", "logan", "evan", "jan"], "fri19-tenjin": ["gary", "jan"], "t:yamadaya": ["jan"], "t:utage": ["jan"], "thu18-free": ["jan"], "fri19-vintage": ["jan"]}, "prefill": {"aaron-jill": {"bookables": {"design-pocket": {"aaron": "in", "milo": "in"}, "kintsugi": {"jill": "in"}}, "likes": {"fri12-crane": {"aaron": true, "jill": true, "milo": true}, "fri12-free": {"aaron": true, "jill": true, "milo": true}, "sat13-pm": {"aaron": true, "jill": true, "milo": true}, "sun14-free": {"jill": true, "aaron": true, "milo": true}, "mon15-am": {"aaron": true, "jill": true, "milo": true}, "wed17-pm": {"aaron": true, "jill": true, "milo": true}, "thu18-pm": {"aaron": true, "jill": true, "milo": true}, "thu18-insects": {"aaron": true, "jill": true, "milo": true}, "thu18-falls": {"aaron": true, "jill": true, "milo": true}, "fri19-cookware": {"aaron": true, "jill": true}, "sun21-free": {"aaron": true, "jill": true, "milo": true}}}, "liane-mark": {"bookables": {"peace-museum": {"liane": "in"}, "carp": {"liane": "in", "logan": "in", "evan": "in", "mark": "in"}, "family-dinner": {"liane": "in", "logan": "in", "evan": "in", "mark": "in"}, "design-pocket": {"liane": "in", "logan": "in", "evan": "in", "mark": "in"}, "kintsugi": {"liane": "in", "mark": "in"}}, "likes": {"fri12-pm": {"liane": true, "logan": true, "evan": true, "mark": true}, "sat13-pm": {"liane": true, "logan": true, "evan": true, "mark": true}, "sat13-free": {"liane": true, "logan": true, "evan": true}, "sun14-garden": {"liane": true, "logan": true, "evan": true}, "mon15-am": {"liane": true, "logan": true, "evan": true, "mark": true}, "wed17-pm": {"liane": true, "logan": true, "evan": true, "mark": true}, "wed17-free": {"liane": true, "logan": true, "evan": true}, "thu18-am": {"liane": true, "logan": true, "evan": true, "mark": true}, "thu18-pm": {"liane": true, "logan": true, "evan": true, "mark": true}, "thu18-insects": {"liane": true, "logan": true, "evan": true, "mark": true}, "thu18-falls": {"liane": true, "logan": true, "evan": true, "mark": true}, "fri19-dotonbori": {"liane": true, "logan": true, "evan": true, "mark": true}, "fri19-cookware": {"liane": true}, "sat20-am": {"liane": true, "logan": true, "evan": true}, "sun21-free": {"liane": true, "logan": true, "evan": true, "mark": true}, "fri12-crane": {"mark": true}}}, "gary-jan": {"bookables": {"design-pocket": {"gary": "in"}, "yamadaya": {"jan": "in"}, "carp": {"jan": "in"}, "family-dinner": {"jan": "in"}, "kintsugi": {"jan": "in"}, "utage": {"jan": "in"}}, "likes": {"wed17-pm": {"gary": true, "jan": true}, "thu18-am": {"gary": true, "jan": true}, "fri19-cookware": {"gary": true}, "fri19-tenjin": {"gary": true, "jan": true}, "fri19-dotonbori": {"gary": true, "jan": true}, "fri12-crane": {"jan": true}, "sat13-pm": {"jan": true}, "sun14-garden": {"jan": true}, "thu18-pm": {"jan": true}, "fri12-pm": {"jan": true}, "mon15-am": {"jan": true}, "wed17-free": {"jan": true}, "thu18-insects": {"jan": true}, "thu18-free": {"jan": true}, "fri19-vintage": {"jan": true}, "sat20-am": {"jan": true}, "sun21-free": {"jan": true}}}}, "notYet": ["Chaning & Traci", "Steve & Gail"]};(function(){var q=new URLSearchParams(location.search);window.TRIP_TOKEN=(q.get('h')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,32);window.TRIP_TEST=q.get('test')==='1';})();window.TRIP_ADMIN=null;window.TRIP_TAB='';window.TRIP_URL=location.origin+location.pathname;window.TRIP_POST="https://script.google.com/macros/s/AKfycbykyrIEMLeT8Dr_EAA9gNZZuMYy8e2u6kcEXPFbuycBnY7P80r5m_Q8RS-akPog6l0hXg/exec";
+</script>
+<script>
+(function(){
+const D = window.TRIP_DATA, TOKEN = window.TRIP_TOKEN || "", TEST = !!window.TRIP_TEST;
+const P = D.people, $ = s => document.querySelector(s);
+const el = (t, a={}, ...kids) => { const e=document.createElement(t); for (const [k,v] of Object.entries(a)) { if (k==="class") e.className=v; else if (k==="style") e.setAttribute("style",v); else if (k.startsWith("on")) e.addEventListener(k.slice(2),v); else if (v!==false && v!=null) e.setAttribute(k,String(v)); } for (const c of kids.flat()) if (c!=null && c!==false) e.append(c.nodeType?c:document.createTextNode(c)); return e; };
+const A = window.TRIP_ADMIN || null;  // admin notes: only present when the page was opened with the admin key
+const BASE = D.households.find(h => h.token === TOKEN) || null, FKEY = "japan2027family:" + TOKEN;
+// Shared link: an unskippable "Choose your family" pop-up first; after that the page works exactly like that family's own link.
+if (BASE && BASE.shared) {
+  const fams = D.households.filter(h => !h.shared && h.members.every(m => BASE.members.includes(m)));
+  let saved = null; try { saved = localStorage.getItem(FKEY); } catch(e) {}
+  const fam = fams.find(h => h.id === saved);
+  if (fam) main(fam); else chooser(fams);
+} else main(BASE);
+function chooser(fams){
+  const box = el("div",{class:"chooser", role:"dialog", "aria-modal":"true", "aria-label":"Choose your family"},
+    el("div",{class:"ccard"}, el("div",{class:"ctop"},"Japan 2027 · March 10–21"), el("h2",{},"Choose your family"),
+      el("p",{class:"sub"},"So we show the right names. You can change this later."),
+      fams.map(f => el("button",{type:"button", class:"btn fam", onclick:()=>{ try { localStorage.setItem(FKEY, f.id); } catch(e) {} box.remove(); document.body.style.overflow = ""; main(f); }}, f.name))));
+  document.body.append(box); document.body.style.overflow = "hidden";
+}
+function main(hh){
+const members = hh ? hh.members : [], adults = members.filter(m => P[m].adult);
+const KEY = "japan2027v8:" + (hh ? hh.token : TOKEN);  // v8: draft 2 (earlier answers come pre-filled from the sheet)
+const C = {hiroshima:"var(--hir)", osaka:"var(--osa)", travel:"var(--trv)"}, S = {hiroshima:"var(--hir-soft)", osaka:"var(--osa-soft)", travel:"var(--trv-soft)"};
+const split = (a, b, deg) => `linear-gradient(${deg}deg, ${C[a]} 0 50%, ${C[b]} 50% 100%)`;
+const KIND = {coffee:["☕ Coffee"], breakfast:["🍳 Breakfast"], morning:["🌅 Morning"], lunch:["🍱 Lunch"], afternoon:["☀️ Afternoon"], dinner:["🍽 Dinner"], late:["🛍 Late afternoon"], evening:["🌙 Evening"], baseball:["⚾ Baseball"]};
+const link = (text, href) => href ? el("a",{href, target:"_blank", rel:"noopener"}, text) : document.createTextNode(text);
+
+// ---- state: NOTHING pre-filled; people opt in on the Tickets tab
+const state = { bookables:{}, likes:{}, touched:{}, dayNotes:{}, general:"", submittedBy: adults[0] || "" };
+const SHARED = !!(hh && hh.shared);  // one link with everyone's names (trial)
+const GROUPS = SHARED ? D.households.filter(h => !h.shared && h.members.every(m => hh.members.includes(m))) : (hh ? [hh] : []);
+for (const [id,b] of Object.entries(D.bookables)) { state.bookables[id] = {}; for (const m of members) {
+  const age = P[m].age; state.bookables[id][m] = (b.minAge && age !== undefined && age < b.minAge) ? "na" : ""; } }
+let saved_ = null; try { saved_ = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e) {}
+if (saved_) merge(state, saved_);
+else for (const g of GROUPS) { const pf = (D.prefill || {})[g.id]; if (!pf) continue;
+  for (const [tk, per] of Object.entries(pf.bookables || {})) for (const [m, v] of Object.entries(per)) if (state.bookables[tk] && state.bookables[tk][m] !== "na") state.bookables[tk][m] = v;
+  for (const [id, per] of Object.entries(pf.likes || {})) for (const m of Object.keys(per)) { state.likes[id] = state.likes[id] || {}; state.likes[id][m] = true; } }
+function merge(t, s){ for (const k in s) { if (s[k] && typeof s[k]==="object" && !Array.isArray(s[k])) { t[k]=t[k]||{}; merge(t[k], s[k]); } else t[k]=s[k]; } }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} refreshBar(); };
+
+if (A) document.body.prepend(el("div",{class:"adminbar"},"🔒 ADMIN VIEW for Chaning & Traci: who suggested each item and why it's here. Family links never show this."));
+const adm = key => (A && A[key]) ? el("div",{class:"adm"}, el("b",{},"💡 Suggested by: "), A[key].who, el("br"), el("b",{},"Why it's here: "), A[key].why) : null;
+$("#hello").textContent = "Hiroshima + Osaka · March 10–21" + (hh && !(BASE && BASE.shared) ? " · for " + hh.name : "");
+// shared link: make it obvious whose page this is, with a clear way to switch
+if (BASE && BASE.shared && hh) $("#hello").after(el("div",{class:"forfam"},
+  el("span",{}, "👋 You're answering for ", el("b",{}, hh.name)),
+  el("a",{href:(window.TRIP_URL || "") + "?h=" + TOKEN + (TEST ? "&test=1" : ""), target:"_top", class:"switchbtn", onclick:()=>{ try { localStorage.removeItem(FKEY); } catch(e) {} }}, "Not your family? Switch")));
+$("#foot").textContent = "Draft 2 · December 2026 · things may shift as bookings open";
+
+// ---- tabs
+let tab = "plan";
+function show(which){ tab = which; for (const s of ["plan","glance","ideas"]) { $("#"+s).hidden = which!==s; $("#tab-"+s).setAttribute("aria-selected", String(which===s)); }
+  window.scrollTo({top:0}); refreshBar(); }
+$("#tab-plan").onclick = () => show("plan"); $("#tab-glance").onclick = () => show("glance"); $("#tab-ideas").onclick = () => show("ideas");
+
+// ---- itinerary: one card per day, same blocks every day (coffee · breakfast · morning · lunch · afternoon · dinner)
+const plan = $("#plan");
+plan.append(el("div",{class:"intro2"}, el("b",{},"Draft 2: thank you for all the ideas!"),
+  "Each day now starts with any questions for you, what changed, and the ideas of yours we added.",
+  el("ul",{}, el("li",{}, "Names show who's interested so far. Your earlier taps are already filled in, so you can change them."),
+    el("li",{}, "Every part of each day is filled in, including dinner. \"Choose your adventure\" means free time."),
+    D.notYet && D.notYet.length ? el("li",{}, "Not heard from yet: " + D.notYet.join(" and ") + ". There's still time!") : null)));
+if (!hh) plan.append(el("div",{class:"nolink"},"You're viewing the shared plan. Use your household's link to show what you're interested in."));
+else plan.append(el("p",{class:"sub"}, SHARED ? "👍 Find your name (and anyone you're answering for) and tap it on each activity you're interested in. Where there are options, you can pick more than one. Nothing is booked yet." : "👍 Tap the names of everyone who's interested in each activity. Where there are options, you can pick more than one. Nothing is booked yet."));
+// "[label](url)" inside text becomes a link; otherwise the whole text links to item.link
+const md = (text, href) => { if (!/\[[^\]]+\]\([^)]+\)/.test(text)) return link(text, href);
+  const out = el("span",{}); let last = 0; const re = /\[([^\]]+)\]\(([^)]+)\)/g; let m;
+  while ((m = re.exec(text))) { out.append(text.slice(last, m.index), link(m[1], m[2])); last = re.lastIndex; } out.append(text.slice(last)); return out; };
+const votable = (b, it) => hh && !it.noVote && (b.k === "morning" || b.k === "afternoon" || b.k === "evening" || !!it.ticket);
+const tooYoung = (it, m) => it.ticket && state.bookables[it.ticket] && state.bookables[it.ticket][m] === "na";
+function whoRow(it){
+  const chip = m => tooYoung(it, m) ? el("span",{class:"nm-na"}, P[m].name + " (too young)")
+    : el("button",{type:"button", class:"nm", "data-like":it.id, "data-m":m, "data-t":it.ticket||"", "aria-pressed":"false"}, P[m].name);
+  return el("div",{class:"who"+(SHARED?" shared":"")}, el("span",{class:"wl"},"👍"), GROUPS.flatMap(g => SHARED ? [el("span",{class:"grp"}, g.members.map(chip))] : g.members.map(chip)));
+}
+const mine = new Set(GROUPS.flatMap(g => g.members));
+function soFar(it){
+  const all = (D.signups || {})[it.ticket ? "t:" + it.ticket : it.id] || [], others = all.filter(m => !mine.has(m));
+  if (!others.length) return null;
+  return el("div",{class:"sofar"}, hh ? "Also in so far: " : "In so far: ", el("b",{}, others.map(m => P[m].name).join(", ")));
+}
+function itemBody(it, b){
+  const bk = it.ticket ? D.bookables[it.ticket] : null;
+  return [el("div",{class:"it"}, it.time ? el("span",{class:"time"}, it.time) : null, md(it.text, it.link), it.maybe ? el("span",{class:"mb"},"maybe") : null),
+    (it.desc || (bk && bk.note)) ? el("div",{class:"cdesc"}, it.desc || bk.note) : null,
+    votable(b, it) ? whoRow(it) : null, (votable(b, it) || (!hh && !it.noVote)) ? soFar(it) : null, adm(it.id)];
+}
+for (const d of D.days) {
+  const main = d.to || d.city, band = d.from ? `linear-gradient(100deg, ${C[d.from]} 0 42%, ${C[d.to]} 72% 100%)` : C[d.city];
+  const card = el("article",{class:"day", id:d.id, style:`--bandbg:${band};--c1:${C[main]};--soft:${S[main]}`},
+    el("div",{class:"band"}, el("div",{class:"d"}, d.date), el("div",{class:"w"}, d.travel ? el("b",{},"Travel day · ") : null, d.where)));
+  if (d.notice) card.append(el("div",{class:"notice"}, d.notice));
+  if ((d.asks && d.asks.length) || (d.changes && d.changes.length) || (d.thanks && d.thanks.length)) {
+    const nb = el("div",{class:"news"});
+    if (d.asks && d.asks.length) nb.append(el("h3",{},"❓ Questions for you"), el("ul",{}, d.asks.map(([who, q]) => el("li",{class:"ask"}, el("b",{}, who + ": "), q))));
+    if (d.changes && d.changes.length) nb.append(el("h3",{},"✏️ What changed"), el("ul",{}, d.changes.map(c => el("li",{}, c))));
+    if (d.thanks && d.thanks.length) nb.append(el("h3",{},"🙏 Your ideas, added"), el("ul",{}, d.thanks.map(([p, t]) => el("li",{}, t))));
+    card.append(nb);
+  }
+  const rows = el("div",{class:"rows"});
+  for (const b of d.blocks) {
+    const [lab, sub] = KIND[b.k] || [b.k];
+    const tbd = !b.options.length && b.plan.every(it => /^TBD/.test(it.text));
+    const body = el("div",{class:"t"});
+    for (const it of b.plan) body.append(el("div",{class:"pl"}, itemBody(it, b)));
+    if (b.options.length) {
+      const onlyRest = b.options.length === 1 && b.options[0].rest;
+      body.append(el("div",{class:"oplab"}, onlyRest ? "Or instead:" : (b.plan.some(it => !it.lead) ? "Then, options: " : "Options: ") + (hh ? "tap if interested. You can pick more than one." : "do any of these.")));
+      body.append(el("div",{class:"choices"}, b.options.map(it => el("div",{class:"choice"}, itemBody(it, b)))));
+    }
+    if (b.id) { const n = adm(b.id); if (n) body.append(n); }
+    rows.append(el("div",{class:"row"+(tbd?" tbd":"")}, el("div",{class:"k"}, lab, sub ? el("small",{}, sub) : null), body));
+  }
+  card.append(rows);
+  if (d.try && d.try.length) card.append(el("div",{class:"try"}, el("b",{},"Additional outings"), d.try.map(([t,h]) => link(t,h)), A ? d.try.map(([t],i) => { const n = adm(d.id+"-try-"+i); if (n) n.prepend(el("b",{}, t+" · ")); return n; }) : null));
+  if (hh) { const ta = el("textarea",{placeholder:"Your feedback on this day: love it, swap something, questions…", oninput:e=>{state.dayNotes[d.id]=e.target.value; save();}}); ta.value = state.dayNotes[d.id]||"";
+    const det = el("details",{}, el("summary",{},"💬 Give feedback on this day"), ta); if (state.dayNotes[d.id]) det.open = true;
+    card.append(el("div",{class:"say"}, det)); }
+  plan.append(card);
+}
+// ---- at a glance: just the city for each day; tap a day to jump to its card in the Itinerary
+const glance = $("#glance");
+glance.append(el("h2",{},"At a glance"), el("p",{class:"sub"},"Where we are each day. Tap a day to see its plan."));
+const tl = el("ol",{class:"tl"});
+for (const d of D.days) {
+  const dot = d.from ? split(d.from, d.to, 90) : C[d.city];
+  tl.append(el("li",{}, el("a",{href:"#"+d.id, style:`--dot:${dot};--c1:${C[d.to||d.city]}`, onclick:e=>{ e.preventDefault(); show("plan"); document.getElementById(d.id).scrollIntoView({block:"start"}); }},
+    el("span",{class:"dt"}, d.short), el("span",{class:"rail"}, el("span",{class:"dot"})), el("span",{class:"txt"}, el("b",{}, d.glance || d.where)))));
+}
+glance.append(tl);
+
+// ---- choose your adventure ideas: information only (Chaning, Sep 28: no picking)
+const ideas = $("#ideas"), F = D.free, dayName = id => (D.days.find(d => d.id === id) || {}).short || id;
+ideas.append(el("h2",{}, "Choose your adventure ideas"), el("p",{class:"sub"}, "Whenever the plan says \"Choose your adventure\", here are some ideas. The biggest open stretches are all of Tuesday, March 16 and Friday afternoon, March 19. Lots of Osaka's nicest things are small (a shrine, a garden, a shopping street), and they're best enjoyed at your own pace. So go on your own or in small groups, and on Tuesday we'll all meet up for an early dinner in Shinsekai. Nothing to fill in here."));
+ideas.append(el("div",{class:"opts"}, F.options.map(o => el("div",{class:"opt"}, el("div",{class:"em"}, o.emoji), el("div",{class:"lb"}, link(o.label + " ↗", o.link)),
+  el("div",{class:"ds"}, o.desc), o.note ? el("div",{class:"nt"}, o.note) : null, adm("free-"+o.id)))));
+// ---- 👍 taps (no Tickets tab since Sep 28): a ticketed activity's 👍 = "Yes" on its ticket (Headcounts); others are "like" rows (Interest)
+document.addEventListener("click", e => {
+  const lb = e.target.closest("button[data-like]");
+  if (lb) { const {like:id, m, t:tk} = lb.dataset; state.touched[m] = true;
+    if (tk) state.bookables[tk][m] = state.bookables[tk][m] === "in" ? "" : "in";
+    else { state.likes[id] = state.likes[id] || {}; if (state.likes[id][m]) delete state.likes[id][m]; else state.likes[id][m] = true; }
+    save(); }
+});
+function sync(){
+  document.querySelectorAll("button[data-like]").forEach(b => { const {like:id, m, t:tk} = b.dataset; const on = tk ? state.bookables[tk][m] === "in" : !!(state.likes[id] && state.likes[id][m]);
+    b.setAttribute("aria-pressed", String(on)); b.textContent = (on ? "👍 " : "") + P[m].name; });
+}
+if (hh) {
+  const who = el("select",{onchange:e=>{state.submittedBy=e.target.value; save();}}); for (const m of adults) { const o = el("option",{value:m}, P[m].name); if (state.submittedBy===m) o.selected = true; who.append(o); }
+  const gen = el("textarea",{placeholder:"Anything else? Must-dos, worries, questions…", oninput:e=>{state.general=e.target.value; save();}}); gen.value = state.general || "";
+  plan.append(el("div",{class:"box"}, el("b",{},"Anything else?"), gen, el("div",{style:"margin-top:12px;font-size:15px"},"Who's filling this in?"), who));
+  $("#bar").hidden = false;
+}
+
+// ---- bottom bar: one slim line + Submit (works from any tab)
+const liked = () => Object.values(state.likes).reduce((n, per) => n + Object.keys(per).length, 0) + Object.values(state.bookables).reduce((n, per) => n + Object.values(per).filter(v => v === "in").length, 0);
+function refreshBar(){
+  if (!hh) return;
+  sync();
+  const n = liked(), msg = $("#barMsg"), btn = $("#barBtn"); msg.innerHTML = "";
+  msg.append(n ? `👍 ${n} marked so far · submit anytime` : "👍 Tap names to show who's interested");
+  btn.textContent = "Submit"; btn.onclick = send;
+}
+refreshBar();
+
+// ---- submit (same row schema; resubmitting replaces the household's earlier answers)
+function rows(){ const out = [];
+  for (const [id,per] of Object.entries(state.bookables)) for (const [m,v] of Object.entries(per)) if (v==="in") out.push({person:m, kind:"bookable", item:id, day:D.bookables[id].day, value:v, text:""});
+  const dayOf = {}; for (const d of D.days) for (const b of d.blocks) for (const it of b.plan.concat(b.options)) dayOf[it.id] = d.id;
+  for (const [id,per] of Object.entries(state.likes)) for (const m of Object.keys(per)) if (per[m]) out.push({person:m, kind:"like", item:id, day:dayOf[id]||"", value:"yes", text:""});
+  for (const [day,t] of Object.entries(state.dayNotes)) if (t && t.trim()) out.push({person:state.submittedBy, kind:"day-note", item:"", day, value:"", text:t.trim()});
+  if (state.general && state.general.trim()) out.push({person:state.submittedBy, kind:"general", item:"", day:"", value:"", text:state.general.trim()});
+  return out; }
+function send(){
+  if (!liked() && !confirm("You haven't tapped anyone's name yet. Submit anyway?")) return;
+  const btn = $("#barBtn"); btn.disabled = true; $("#barMsg").textContent = "Sending…";
+  let session = ""; try { session = localStorage.getItem("japan2027session") || ""; if (!session) { session = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); localStorage.setItem("japan2027session", session); } } catch(e) {}
+  const payload = { token:(hh ? hh.token : TOKEN), submittedBy:state.submittedBy, test:TEST, rows:rows(), touched:Object.keys(state.touched), session, via:(BASE && BASE.shared ? "shared-link" : "household-link") };
+  const ok = () => { btn.disabled=false; refreshBar(); $("#barMsg").textContent = "✅ Submitted. You can change things and submit again anytime."; done_(); };
+  const fail = e => { btn.disabled=false; $("#barMsg").textContent = "Couldn't send (" + (e && e.message || e) + "). Your choices are saved on this device; try again."; };
+  if (window.google && google.script && google.script.run) google.script.run.withSuccessHandler(ok).withFailureHandler(fail).submitResponse(payload);
+  // static (GitHub Pages) copy posts straight to the Apps Script web app; text/plain avoids a CORS preflight
+  else fetch(window.TRIP_POST || "submit",{method:"POST",headers:{"Content-Type": window.TRIP_POST ? "text/plain;charset=utf-8" : "application/json"},body:JSON.stringify(payload)}).then(r=>r.json()).then(r=>r.ok?ok():fail(r.error)).catch(fail);
+}
+function done_(){ const old=document.getElementById("done"); if (old) old.remove();
+  $("#" + tab).prepend(el("div",{class:"done", id:"done"}, el("b",{},"Thanks! We got your answers. Nothing is booked yet."),
+    el("div",{style:"font-size:15px"}, `👍 ${liked()} interest${liked() === 1 ? "" : "s"} marked. Change anything and submit again anytime.`))); window.scrollTo({top:0}); }
+}  // end main()
+})();
+</script>
+</body>
+</html>
